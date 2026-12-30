@@ -9,9 +9,8 @@ Reduce glare from bright lecture videos and white-background PDFs. Automatically
 | Feature | Description |
 |---|---|
 | **Video Dark Mode** | Inverts bright lecture slides in `<video>` elements across YouTube, Coursera, Udemy, and more |
-| **Hover Restore** | Hover over a video to temporarily see original colors; move away to re-apply dark mode |
 | **PDF Dark Mode** | Detects embedded PDFs (`<embed>`, `<iframe>`, `<object>`) and applies color inversion |
-| **Keyboard Shortcut** | Press `Alt + D` to toggle video dark mode on any page |
+| **Keyboard Shortcut** | Assign your own shortcut to toggle video dark mode across enabled sites |
 | **Site Blacklist** | Disable the extension on specific domains via the popup |
 | **Persistent Settings** | All preferences stored with `chrome.storage.sync` |
 
@@ -40,10 +39,10 @@ Reduce glare from bright lecture videos and white-background PDFs. Automatically
 
 ### Video Dark Mode
 1. Go to [youtube.com](https://youtube.com) and play any lecture/presentation video.
-2. The video should appear with inverted (dark) colors.
-3. **Hover** over the video → original colors should restore.
-4. **Move mouse away** → dark filter reapplies.
-5. Press **Alt + D** → toggles the filter on/off.
+2. Video dark mode starts off on a fresh installation. Assign a shortcut as described below.
+3. Press the shortcut to apply the video filter.
+4. Move the pointer over and away from the video. The filter should stay on.
+5. Press the same shortcut again to restore the original colors. PDF mode stays unchanged.
 
 ### PDF Dark Mode
 1. Open any page with an embedded PDF (e.g., a Google Docs PDF viewer or a site with `<embed src="file.pdf">`).
@@ -56,8 +55,10 @@ Reduce glare from bright lecture videos and white-background PDFs. Automatically
 4. Toggle **Disable on This Site** to blacklist/whitelist the current domain.
 
 ### Keyboard Shortcut
-- Press `Alt + D` on any page to toggle video dark mode.
-- If the shortcut conflicts with another extension, go to `chrome://extensions/shortcuts` to reassign it.
+- In Chrome, click **Set shortcut** in the popup or open `chrome://extensions/shortcuts`.
+- In Firefox, open `about:addons` → gear menu → **Manage Extension Shortcuts**.
+- Find **Dark Study Mode → Toggle Video Dark Mode** and enter an available key combination.
+- Reopen the popup to see the assigned shortcut. The video setting persists across tabs and browser restarts.
 
 ---
 

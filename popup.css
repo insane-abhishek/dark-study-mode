@@ -219,8 +219,17 @@ body {
 }
 
 .shortcut-hint {
-  font-size: 11px;
-  color: #636e72;
+  font-size: 12px;
+  color: #dfe6e9;
+}
+
+#configureShortcut {
+  margin-top: 6px;
+  background: transparent;
+  border: none;
+  color: #b9afff;
+  cursor: pointer;
+  text-decoration: underline;
 }
 
 kbd {

@@ -2,7 +2,7 @@
  * Dark Study Mode - Content Script
  * 
  * Detects video and PDF elements, applies dark-mode CSS filters,
- * handles hover-to-restore behavior, observes DOM mutations for
+ * observes DOM mutations for
  * dynamically loaded content, and responds to keyboard shortcuts.
  */
 
@@ -20,7 +20,7 @@ if (typeof browser === "undefined") {
 
   // ─── State ──────────────────────────────────────────────────────────
   let settings = {
-    videoDarkMode: true,
+    videoDarkMode: false,
     pdfDarkMode: true,
     blacklist: []
   };
@@ -40,7 +40,7 @@ if (typeof browser === "undefined") {
   // ─── Load Settings from chrome.storage ──────────────────────────────
   function loadSettings(callback) {
     chrome.storage.sync.get({
-      videoDarkMode: true,
+      videoDarkMode: false,
       pdfDarkMode: true,
       blacklist: []
     }, (result) => {
@@ -61,18 +61,6 @@ if (typeof browser === "undefined") {
     video.style.filter = VIDEO_FILTER;
     video.style.transition = 'filter 0.3s ease';
 
-    // Hover: restore original colors temporarily
-    video.addEventListener('mouseenter', () => {
-      if (settings.videoDarkMode && !isBlacklisted) {
-        video.style.filter = 'none';
-      }
-    });
-
-    video.addEventListener('mouseleave', () => {
-      if (settings.videoDarkMode && !isBlacklisted) {
-        video.style.filter = VIDEO_FILTER;
-      }
-    });
   }
 
   // ─── Remove dark filter from a video element ───────────────────────

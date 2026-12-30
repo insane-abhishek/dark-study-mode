@@ -14,11 +14,6 @@ video.dsm-dark-active {
   transform: translateZ(0); /* Force GPU layer */
 }
 
-/* Restore original on hover */
-video.dsm-dark-active:hover {
-  filter: none;
-}
-
 /* PDF dark filter for embed, iframe, object */
 embed.dsm-pdf-dark,
 iframe.dsm-pdf-dark,

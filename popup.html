@@ -34,7 +34,7 @@
         </div>
       </div>
       <label class="toggle">
-        <input type="checkbox" id="videoDarkMode" checked>
+        <input type="checkbox" id="videoDarkMode">
         <span class="slider"></span>
       </label>
     </div>
@@ -74,7 +74,8 @@
 
   <!-- Footer -->
   <div class="footer">
-    <span class="shortcut-hint">⌨️ <kbd>Alt</kbd> + <kbd>D</kbd> to toggle video mode</span>
+    <div class="shortcut-hint">Video shortcut: <kbd id="shortcut">Not set</kbd></div>
+    <button type="button" id="configureShortcut">Set shortcut</button>
   </div>
 
   <script src="popup.js"></script>

@@ -2,7 +2,7 @@
  * Dark Study Mode - Background Service Worker (MV3)
  *
  * Handles:
- * - Keyboard shortcut commands (Alt+D to toggle video dark mode)
+ * - User-assigned video dark mode shortcut
  * - Extension installation defaults
  * - Badge updates to show extension status
  */
@@ -16,7 +16,7 @@ if (typeof browser === "undefined") {
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     chrome.storage.sync.set({
-      videoDarkMode: true,
+      videoDarkMode: false,
       pdfDarkMode: true,
       blacklist: []
     }, () => {

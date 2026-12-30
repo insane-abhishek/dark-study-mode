@@ -21,6 +21,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentHostname = '';
 
+  const configure = document.getElementById('configureShortcut');
+  chrome.commands.getAll((commands) => {
+    const shortcut = commands.find(command => command.name === 'toggle-dark-video')?.shortcut;
+    if (shortcut) {
+      document.getElementById('shortcut').textContent = shortcut;
+      configure.textContent = 'Change shortcut';
+    }
+  });
+
+  if (chrome.runtime.getURL('').startsWith('moz-extension:')) {
+    configure.replaceWith('Open about:addons → ⚙ → Manage Extension Shortcuts');
+  } else {
+    configure.addEventListener('click', () => {
+      chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+    });
+  }
+
   // ─── Get the Current Tab's Hostname ──────────────────────────────
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     if (tabs[0]?.url) {
@@ -42,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─── Load Settings from Storage ──────────────────────────────────
   function loadSettings() {
     chrome.storage.sync.get({
-      videoDarkMode: true,
+      videoDarkMode: false,
       pdfDarkMode: true,
       blacklist: []
     }, (settings) => {

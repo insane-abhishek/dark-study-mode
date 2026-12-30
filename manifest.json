@@ -41,11 +41,7 @@
   ],
   "commands": {
     "toggle-dark-video": {
-      "suggested_key": {
-        "default": "Alt+D",
-        "mac": "Alt+D"
-      },
-      "description": "Toggle Video Dark Mode on the current page"
+      "description": "Toggle Video Dark Mode"
     }
   }
 }
